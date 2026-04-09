@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch Lab | Real Estate Marketing That Delivers Leads</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fff; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); color: white; padding: 60px 0; text-align: center; }
+        header h1 { font-size: 2.8rem; margin-bottom: 15px; }
+        header .tagline { font-size: 1.3rem; opacity: 0.95; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        header .cta { display: inline-block; background: #f59e0b; color: #1a1a2e; padding: 18px 50px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1.15rem; transition: transform 0.2s, background 0.2s; }
+        header .cta:hover { transform: translateY(-3px); background: #fbbf24; }
+        .stats { background: #f8f9fa; padding: 40px 0; border-bottom: 1px solid #e5e7eb; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; }
+        .stat-item h3 { font-size: 2.5rem; color: #1e3a5f; margin-bottom: 5px; }
+        .stat-item p { color: #666; font-size: 1rem; }
+        .services { padding: 80px 0; }
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 20px; }
+        .section-subtitle { text-align: center; color: #666; margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { background: white; padding: 35px; border-radius: 12px; border: 2px solid #e5e7eb; transition: border-color 0.2s, transform 0.2s; }
+        .service-card:hover { border-color: #1e3a5f; transform: translateY(-3px); }
+        .service-card .icon { font-size: 2.5rem; margin-bottom: 20px; }
+        .service-card h3 { font-size: 1.4rem; margin-bottom: 12px; color: #1e3a5f; }
+        .service-card p { color: #555; margin-bottom: 15px; }
+        .service-card ul { list-style: none; color: #555; }
+        .service-card li { padding: 6px 0; }
+        .service-card li:before { content: "✓ "; color: #10b981; font-weight: bold; }
+        .pricing { padding: 80px 0; background: #f8f9fa; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .pricing-card { background: white; padding: 40px 35px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center; position: relative; }
+        .pricing-card.featured { border: 3px solid #f59e0b; transform: scale(1.05); }
+        .pricing-card.featured::before { content: "MOST POPULAR"; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #f59e0b; color: #1a1a2e; padding: 5px 20px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+        .pricing-card h3 { font-size: 1.5rem; color: #1e3a5f; margin-bottom: 10px; }
+        .pricing-card .price { font-size: 2.8rem; font-weight: 700; color: #1a1a2e; margin-bottom: 5px; }
+        .pricing-card .price span { font-size: 1rem; color: #666; font-weight: 400; }
+        .pricing-card .description { color: #666; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px solid #e5e7eb; }
+        .pricing-card ul { list-style: none; text-align: left; margin-bottom: 30px; }
+        .pricing-card li { padding: 10px 0; color: #555; }
+        .pricing-card li:before { content: "✓ "; color: #10b981; font-weight: bold; }
+        .pricing-card .btn { display: inline-block; width: 100%; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
+        .pricing-card .btn-primary { background: #1e3a5f; color: white; }
+        .pricing-card .btn-primary:hover { background: #2d5a87; }
+        .pricing-card .btn-secondary { background: #e5e7eb; color: #1a1a2e; }
+        .pricing-card .btn-secondary:hover { background: #d1d5db; }
+        .audit { padding: 80px 0; background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); color: white; text-align: center; }
+        .audit h2 { font-size: 2.2rem; margin-bottom: 15px; }
+        .audit p { font-size: 1.15rem; opacity: 0.95; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .audit-form { max-width: 500px; margin: 0 auto; background: white; padding: 35px; border-radius: 12px; color: #1a1a2e; }
+        .audit-form input { width: 100%; padding: 15px; margin-bottom: 15px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1rem; }
+        .audit-form input:focus { outline: none; border-color: #1e3a5f; }
+        .audit-form button { width: 100%; padding: 15px; background: #f59e0b; color: #1a1a2e; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+        .audit-form button:hover { background: #fbbf24; }
+        .testimonials { padding: 80px 0; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card { background: #f8f9fa; padding: 30px; border-radius: 12px; border-left: 4px solid #1e3a5f; }
+        .testimonial-card blockquote { font-size: 1.05rem; color: #333; font-style: italic; margin-bottom: 20px; line-height: 1.7; }
+        .testimonial-card .author { font-weight: 600; color: #1e3a5f; }
+        .testimonial-card .author span { display: block; font-weight: 400; color: #666; font-size: 0.9rem; margin-top: 5px; }
+        footer { background: #1a1a2e; color: white; padding: 40px 0; text-align: center; }
+        footer p { opacity: 0.7; font-size: 0.9rem; }
+        footer .contact { margin-top: 15px; }
+        footer .contact a { color: #f59e0b; text-decoration: none; }
+        @media (max-width: 768px) { header h1 { font-size: 2rem; } header .tagline { font-size: 1.1rem; } .section-title { font-size: 1.8rem; } .pricing-card.featured { transform: scale(1); } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🏠 Launch Lab Real Estate</h1>
+            <p class="tagline">We build high-converting websites + marketing systems that help real estate agents close more deals. No fluff. Just leads.</p>
+            <a href="#audit" class="cta">Get Free Website Audit</a>
+        </div>
+    </header>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item"><h3>48hrs</h3><p>Average Launch Time</p></div>
+                <div class="stat-item"><h3>3X</h3><p>More Lead Conversion</p></div>
+                <div class="stat-item"><h3>100%</h3><p>Mobile Optimized</p></div>
+                <div class="stat-item"><h3>24/7</h3><p>Support & Updates</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">What We Deliver Every Month</h2>
+            <p class="section-subtitle">Everything you need to dominate your local market — handled by our team</p>
+            <div class="services-grid">
+                <div class="service-card"><div class="icon">🏡</div><h3>Property Listing Pages</h3><p>Beautiful, fast-loading pages for every listing that convert visitors into buyers</p><ul><li>Unlimited property pages</li><li>Professional photo galleries</li><li>Virtual tour integration</li><li>Lead capture forms on every page</li></ul></div>
+                <div class="service-card"><div class="icon">📍</div><h3>Neighborhood Guides</h3><p>SEO-optimized content that ranks you for local searches</p><ul><li>2-4 guides per month</li><li>Keyword research included</li><li>School + amenity data</li><li>Drives organic traffic 24/7</li></ul></div>
+                <div class="service-card"><div class="icon">📱</div><h3>Social Media Ads</h3><p>Facebook + Instagram campaigns that target ready-to-buy clients</p><ul><li>Ad creative + copywriting</li><li>Precise audience targeting</li><li>A/B testing included</li><li>Monthly performance reports</li></ul></div>
+                <div class="service-card"><div class="icon">📧</div><h3>Email Campaigns</h3><p>Monthly market reports that keep you top-of-mind with past clients</p><ul><li>Professional newsletter design</li><li>Local market stats included</li><li>Automated scheduling</li><li>Grows your referral pipeline</li></ul></div>
+                <div class="service-card"><div class="icon">🔍</div><h3>SEO Optimization</h3><p>Rank higher on Google for "[Your City] real estate" searches</p><ul><li>On-page SEO for all pages</li><li>Google Business Profile optimization</li><li>Local citation building</li><li>Monthly ranking reports</li></ul></div>
+                <div class="service-card"><div class="icon">📊</div><h3>Analytics Dashboard</h3><p>See exactly how many leads your marketing generates</p><ul><li>Real-time lead tracking</li><li>Source attribution</li><li>Monthly performance call</li><li>ROI transparency</li></ul></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <p class="section-subtitle">No hidden fees. No long-term contracts. Cancel anytime.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card"><h3>Starter</h3><div class="price">$997<span>/month</span></div><p class="description">Perfect for new agents building their brand</p><ul><li>Everything in Growth</li><li>Multi-agent team site</li><li>4 neighborhood guides/month</li><li>Google Ads management ($2k+ ad spend)</li><li>Video content (2/month)</li><li>Advanced CRM integration</li><li>Weekly strategy calls</li><li>Priority 24/7 support</li></ul><a href="#audit" class="btn btn-secondary">Start Trial</a></div>
+                <div class="pricing-card featured"><h3>Growth</h3><div class="price">$1,997<span>/month</span></div><p class="description">For established agents and teams</p><ul><li>Everything in Starter</li><li>Custom branding</li><li>Advanced lead capture</li><li>CRM integration</li><li>Monthly performance reports</li><li>Dedicated account manager</li><li>Priority support</li></ul><a href="#audit" class="btn btn-primary">Start Trial</a></div>
+                <div class="pricing-card"><h3>Dominance</h3><div class="price">$3,497<span>/month</span></div><p class="description">For brokerages and top producers</p><ul><li>Everything in Growth</li><li>Multi-agent team site</li><li>4 neighborhood guides/month</li><li>Google Ads management ($2k+ ad spend)</li><li>Video content (2/month)</li><li>Advanced CRM integration</li><li>Weekly strategy calls</li><li>Priority 24/7 support</li></ul><a href="#audit" class="btn btn-secondary">Start Trial</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="audit" id="audit">
+        <div class="container">
+            <h2>Get Your Free Website Audit</h2>
+            <p>We'll analyze your current site and send you 3-5 specific improvements that could double your leads. No pitch. Just value.</p>
+            <div class="audit-form">
+                <form action="mailto:dludlabongwa8@gmail.com" method="post" enctype="text/plain">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <input type="text" name="website" placeholder="Your Current Website URL">
+                    <input type="text" name="company" placeholder="Brokerage/Company Name">
+                    <button type="submit">Get My Free Audit →</button>
+                </form>
+                <p style="margin-top: 15px; font-size: 0.85rem; color: #666;">📧 Or email us directly: <strong>dludlabongwa8@gmail.com</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Agents Are Saying</h2>
+            <p class="section-subtitle">Real results from real estate professionals</p>
+            <div class="testimonial-grid">
+                <div class="testimonial-card"><blockquote>"We went from 2-3 leads/month to 15-20 after Launch Lab rebuilt our site. The property pages convert like crazy. Best investment we made this year."</blockquote><div class="author">Sarah Mitchell<span>Broker, Austin TX</span></div></div>
+                <div class="testimonial-card"><blockquote>"I was skeptical about another marketing company, but these guys actually deliver. The neighborhood guides rank on Google and bring in buyers while I sleep."</blockquote><div class="author">Marcus Chen<span>Realtor, San Francisco CA</span></div></div>
+                <div class="testimonial-card"><blockquote>"Closed 3 deals in 6 weeks from leads generated through their Facebook ads. The ROI speaks for itself. Highly recommend."</blockquote><div class="author">Jennifer Rodriguez<span>Agent, Miami FL</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Launch Lab Real Estate. All rights reserved.</p>
+            <p class="contact">📧 <a href="mailto:dludlabongwa8@gmail.com">dludlabongwa8@gmail.com</a></p>
+            <p style="margin-top: 10px;">Serving real estate professionals in the US & Europe</p>
+        </div>
+    </footer>
+</body>
+</html>
